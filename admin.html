@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Untuk Naila</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0908">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body class="admin">
+
+<!-- ——— gerbang ————————————————————————————————————————————— -->
+<main class="auth" id="gate">
+  <form class="auth__box" id="gateForm">
+    <p class="kicker">Admin</p>
+    <h1 class="auth__title">Masuk</h1>
+    <div class="form">
+      <label class="field"><span>Password</span>
+        <input type="password" id="pass" autocomplete="current-password" required>
+      </label>
+      <label class="field"><span>GitHub token</span>
+        <input type="password" id="token" autocomplete="off" placeholder="ghp_… / github_pat_…">
+      </label>
+      <p class="panel__hint" style="margin:0">Token hanya disimpan di browser ini. Buat di GitHub → Settings → Developer settings → Personal access tokens, scope <em>Contents: read &amp; write</em> untuk repo ini.</p>
+      <p class="alert alert--error" id="gateErr" hidden></p>
+      <button class="btn btn--full" type="submit">Masuk</button>
+    </div>
+    <a class="auth__back" href="index.html">← kembali ke halaman utama</a>
+  </form>
+</main>
+
+<!-- ——— panel ————————————————————————————————————————————— -->
+<div id="panel" hidden>
+  <div class="admin__bar">
+    <span class="admin__brand"><i class="admin__dot"></i><strong>Admin</strong></span>
+    <span class="admin__nav">
+      <span id="stat" class="admin__sep"></span>
+      <a href="index.html">Lihat situs</a>
+      <button class="link" type="button" id="logout">Keluar</button>
+    </span>
+  </div>
+
+  <main class="admin__main">
+    <section class="panel">
+      <h2 class="panel__title">Tambah kenangan</h2>
+      <p class="panel__hint">Foto otomatis diperkecil dan diluruskan. Video diunggah apa adanya, maksimal 40 MB.</p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" multiple accept="image/*,video/*">
+        <span class="drop__icon">＋</span>
+        <span class="drop__text">Pilih foto atau video</span>
+        <span class="drop__sub">atau tarik ke sini</span>
+      </label>
+
+      <div class="queue" id="queue"></div>
+      <p class="alert alert--error" id="upError" hidden></p>
+      <button class="btn btn--full" type="button" id="uploadBtn" hidden>Unggah</button>
+    </section>
+
+    <section class="panel" id="progressPanel" hidden>
+      <h2 class="panel__title">Mengunggah…</h2>
+      <p class="panel__hint" id="progressText"></p>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/admin.js?v=1"></script>
+</body>
+</html>

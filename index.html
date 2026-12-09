@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Naila Elvina Satriani</title>
+<meta name="description" content="Sebuah tempat kecil untuk menyimpan kenangan.">
+<meta name="theme-color" content="#0b0908">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body class="preload">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="aurora aurora--a" aria-hidden="true"></div>
+<div class="aurora aurora--b" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+<div class="veil" id="veil" aria-hidden="true">
+  <span class="veil__half veil__half--l"></span>
+  <span class="veil__half veil__half--r"></span>
+  <span class="veil__mark">3 · 04</span>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <p class="eyebrow reveal" data-delay="1">Untuk</p>
+    <h1 class="hero__name">
+      <span class="hero__line hero__line--a">Naila</span>
+      <span class="hero__line hero__line--b">Elvina Satriani</span>
+    </h1>
+    <p class="hero__date reveal" data-delay="5">3 April</p>
+    <p class="hero__line-2 reveal" data-delay="6">
+      Beberapa hal tidak berakhir karena berhenti dicintai.<br>
+      Kadang hanya karena waktunya sudah sampai di sini.
+    </p>
+  </div>
+
+  <a class="cue" href="#surat" aria-label="Turun">
+    <span class="cue__line"></span>
+  </a>
+</header>
+
+<main>
+
+  <!-- ——— surat ——————————————————————————————————————————————— -->
+  <section class="section surat" id="surat">
+    <div class="wrap--narrow">
+      <p class="kicker reveal">Surat</p>
+      <h2 class="title reveal" data-delay="1">Yang belum sempat<br><em>aku ucapkan.</em></h2>
+
+      <div class="surat__body reveal" data-delay="2">
+        <p>Naila, aku tidak pintar bicara langsung. Jadi aku membuat tempat ini — supaya kata-katanya bisa tinggal lebih lama daripada aku di kota ini.</p>
+        <p>Semua yang ada di bawah bukan untuk mengenang betapa sempurnanya kita. Itu untuk mengingat bahwa pernah ada hari-hari yang terasa ringan, tawa yang tidak direncanakan, dan kamu yang ada di dalamnya.</p>
+        <p>Bulan depan aku pergi. Bukan untuk melupakan, hanya untuk memulai sesuatu yang lain di tempat lain. Sebelum itu, aku ingin semua ini punya rumah.</p>
+        <p class="sign">— Jefanya Efandchris</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal" aria-hidden="true"><i></i></div>
+
+  <!-- ——— galeri ————————————————————————————————————————————— -->
+  <section class="section galeri" id="kenangan">
+    <div class="wrap">
+      <header class="galeri__head">
+        <div>
+          <p class="kicker reveal">Galeri</p>
+          <h2 class="title reveal" data-delay="1">Kenangan<br><em>kita.</em></h2>
+        </div>
+        <p class="galeri__meta reveal" data-delay="2">
+          <span id="count">…</span> momen<br>
+          <span>ketuk untuk membuka</span>
+        </p>
+      </header>
+
+      <div class="empty" id="empty" hidden>
+        <p>Belum ada yang tersimpan di sini.</p>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ——— pamit ——————————————————————————————————————————————— -->
+  <section class="section pamit" id="pamit">
+    <div class="wrap--narrow">
+      <p class="kicker reveal">Perpisahan</p>
+      <h2 class="title reveal" data-delay="1">Aku pergi,<br><em>tapi ini tetap tinggal.</em></h2>
+      <div class="pamit__body reveal" data-delay="2">
+        <p>Satu bulan lagi aku meninggalkan kota ini. Kemungkinan besar tidak kembali.</p>
+        <p>Tidak ada yang perlu diselesaikan hari ini. Kalau suatu hari kamu membuka halaman ini lagi, biarkan semuanya bekerja sendiri.</p>
+      </div>
+      <p class="pamit__sig reveal" data-delay="3">Terima kasih sudah pernah menjadi bagian dari hari-hariku.</p>
+    </div>
+  </section>
+
+  <!-- ——— reaksi —————————————————————————————————————————————— -->
+  <section class="section reaksi" id="reaksi">
+    <div class="wrap--narrow">
+      <p class="kicker reveal">Satu hal terakhir</p>
+      <h2 class="title reveal" data-delay="1">Seberapa besar<br><em>hatimu untuk ini?</em></h2>
+      <p class="reaksi__sub reveal" data-delay="2">Pilih hati. Aku akan melihatnya nanti.</p>
+
+      <div class="hati" data-delay="3" id="hearts" role="radiogroup" aria-label="Rating hati 0 sampai 5">
+        <button class="hati__btn" type="button" role="radio" aria-checked="false" data-value="1" aria-label="1 hati">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28S1 19.2 1 9.9C1 4.9 4.9 1 9.8 1c2.9 0 5.3 1.4 6.2 3.4C16.9 2.4 19.3 1 22.2 1 27.1 1 31 4.9 31 9.9 31 19.2 16 28 16 28Z"/></svg>
+        </button>
+        <button class="hati__btn" type="button" role="radio" aria-checked="false" data-value="2" aria-label="2 hati">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28S1 19.2 1 9.9C1 4.9 4.9 1 9.8 1c2.9 0 5.3 1.4 6.2 3.4C16.9 2.4 19.3 1 22.2 1 27.1 1 31 4.9 31 9.9 31 19.2 16 28 16 28Z"/></svg>
+        </button>
+        <button class="hati__btn" type="button" role="radio" aria-checked="false" data-value="3" aria-label="3 hati">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28S1 19.2 1 9.9C1 4.9 4.9 1 9.8 1c2.9 0 5.3 1.4 6.2 3.4C16.9 2.4 19.3 1 22.2 1 27.1 1 31 4.9 31 9.9 31 19.2 16 28 16 28Z"/></svg>
+        </button>
+        <button class="hati__btn" type="button" role="radio" aria-checked="false" data-value="4" aria-label="4 hati">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28S1 19.2 1 9.9C1 4.9 4.9 1 9.8 1c2.9 0 5.3 1.4 6.2 3.4C16.9 2.4 19.3 1 22.2 1 27.1 1 31 4.9 31 9.9 31 19.2 16 28 16 28Z"/></svg>
+        </button>
+        <button class="hati__btn" type="button" role="radio" aria-checked="false" data-value="5" aria-label="5 hati">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28S1 19.2 1 9.9C1 4.9 4.9 1 9.8 1c2.9 0 5.3 1.4 6.2 3.4C16.9 2.4 19.3 1 22.2 1 27.1 1 31 4.9 31 9.9 31 19.2 16 28 16 28Z"/></svg>
+        </button>
+      </div>
+
+      <p class="hati__value reveal" data-delay="4" id="ratingValue">0 / 5</p>
+
+      <form class="hati__form reveal" data-delay="5" id="ratingForm" hidden>
+        <label class="sr-only" for="note">Pesan singkat (opsional)</label>
+        <textarea id="note" name="note" rows="3" maxlength="280"
+                  placeholder="Kalau mau, tinggalkan satu kalimat… (opsional)"></textarea>
+        <button class="btn" type="submit">Kirim</button>
+      </form>
+
+      <div class="hati__done" id="ratingDone" hidden>
+        <p class="hati__thanks">Tersimpan. Terima kasih sudah sampai di bagian ini.</p>
+      </div>
+
+      <p class="hati__avg" id="ratingAvg" hidden></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <a href="admin.html" class="foot__admin">admin</a>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Momen">
+  <button class="lb__close" type="button" aria-label="Tutup">&times;</button>
+  <button class="lb__nav lb__nav--prev" type="button" aria-label="Sebelumnya">&#8249;</button>
+  <button class="lb__nav lb__nav--next" type="button" aria-label="Berikutnya">&#8250;</button>
+  <figure class="lb__stage">
+    <img id="lbImg" src="" alt="">
+    <video id="lbVid" controls loop playsinline preload="metadata" hidden></video>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <p class="lb__count" id="lbCount"></p>
+</div>
+
+<script src="assets/js/app.js?v=4" defer></script>
+</body>
+</html>
