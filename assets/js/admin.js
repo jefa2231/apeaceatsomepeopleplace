@@ -3,7 +3,7 @@
   'use strict';
 
   const OWNER  = 'jefa2231';
-  const REPO   = 'myworldinsamarinda.github.io';
+  const REPO   = 'apeaceatsomepeopleplace';
   const BRANCH = 'main';
 
   const PASS_SHA  = '3e059ad2fac6c362c1a95c61e842fef4fd203f57012cf9a3995efabf92fbac06';
