@@ -436,6 +436,7 @@
     hearts.forEach((h, i) => {
       h.addEventListener('click', () => {
         if (sent) return;
+        if (done) done.hidden = true;
         chosen = i + 1;
         paint(chosen);
         pop(i);
@@ -459,10 +460,14 @@
       sent = true;
       form.hidden = true;
       if (done) done.hidden = false;
+      if (note) note.value = '';
       burst();
 
       // Dikirim di latar belakang; kalau gagal, otomatis dicoba lagi saat dia buka halaman ini.
       deliver(data).then((ok) => { if (ok) keep({ ...data, sent: true }); });
+
+      // Sebentar lagi hatinya bisa dipilih lagi — tanpa perlu refresh.
+      setTimeout(() => { sent = false; }, 1600);
     });
 
     /* Hati naik saat terkirim. */
