@@ -377,6 +377,7 @@
     const form     = document.getElementById('ratingForm');
     const note     = document.getElementById('note');
     const done     = document.getElementById('ratingDone');
+    const again    = document.getElementById('ratingAgain');
     const STORE    = 'naila:reaction';
     let chosen = 0;
     let sent = false;
@@ -465,9 +466,17 @@
 
       // Dikirim di latar belakang; kalau gagal, otomatis dicoba lagi saat dia buka halaman ini.
       deliver(data).then((ok) => { if (ok) keep({ ...data, sent: true }); });
+    });
 
-      // Sebentar lagi hatinya bisa dipilih lagi — tanpa perlu refresh.
-      setTimeout(() => { sent = false; }, 1600);
+    // Tombol "Kirim lagi": bersihkan pilihan, siap untuk pesan berikutnya.
+    again?.addEventListener('click', () => {
+      chosen = 0;
+      sent = false;
+      paint(0);
+      if (note) note.value = '';
+      if (form) form.hidden = true;
+      if (done) done.hidden = true;
+      document.getElementById('hearts')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     /* Hati naik saat terkirim. */

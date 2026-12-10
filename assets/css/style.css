@@ -521,6 +521,7 @@ a { color: inherit; }
   margin: 4px 0 0;
   animation: fade .9s var(--out) both;
 }
+.hati__done .btn { margin-top: 20px; }
 .hati__avg {
   margin: 28px 0 0;
   font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase;
