@@ -376,9 +376,7 @@
     const valueLbl = document.getElementById('ratingValue');
     const form     = document.getElementById('ratingForm');
     const note     = document.getElementById('note');
-    const sendBtn  = form?.querySelector('button[type=submit]');
     const done     = document.getElementById('ratingDone');
-    const avgLbl   = document.getElementById('ratingAvg');
     const STORE    = 'naila:reaction';
     let chosen = 0;
     let sent = false;
@@ -400,21 +398,42 @@
       setTimeout(() => h.classList.remove('is-pop'), 620);
     };
 
-    // Reaksi yang sudah pernah dikirim dari perangkat ini.
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-      if (saved && saved.hats) {
-        chosen = saved.hats;
-        sent = true;
-        paint(chosen);
-        if (form) form.hidden = true;
-        if (done) done.hidden = false;
-        if (avgLbl && saved.hats) {
-          avgLbl.innerHTML = `${String(saved.hats).replace('.', ',')} dari 5 <span>· dari perangkat ini</span>`;
-          avgLbl.hidden = false;
-        }
+    /** Simpan di perangkat dulu, supaya tidak pernah hilang. */
+    const keep = (data) => {
+      try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (err) { /* mode privat */ }
+    };
+
+    /** Kirim ke pemilik situs. false = belum sampai, nanti dicoba lagi. */
+    const deliver = async (data) => {
+      if (!RATING_URL) return false;
+      try {
+        const res = await fetch(RATING_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ hati: data.hats, pesan: data.pesan || '', waktu: data.at })
+        });
+        if (!res.ok) return false;
+        const j = await res.json().catch(() => ({}));
+        // FormSubmit: {success:"true"} — baru benar-benar masuk setelah email konfirmasi diklik.
+        return j.success === true || j.success === 'true' || j.submitted === true;
+      } catch (err) {
+        return false;
       }
-    } catch (err) { /* localStorage diblokir: biarkan kosong */ }
+    };
+
+    // Reaksi lama dari perangkat ini: tampilkan, dan kirim ulang kalau dulu belum sampai.
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (err) { /* rusak, abaikan */ }
+    if (saved && saved.hats) {
+      chosen = saved.hats;
+      sent = true;
+      paint(chosen);
+      if (form) form.hidden = true;
+      if (done) done.hidden = false;
+      if (!saved.sent && RATING_URL) {
+        deliver(saved).then((ok) => { if (ok) keep({ ...saved, sent: true }); });
+      }
+    }
 
     hearts.forEach((h, i) => {
       h.addEventListener('click', () => {
@@ -427,36 +446,25 @@
       });
     });
 
-    form?.addEventListener('submit', async (ev) => {
+    form?.addEventListener('submit', (ev) => {
       ev.preventDefault();
       if (sent || chosen < 1) return;
-      if (sendBtn) sendBtn.disabled = true;
 
-      const payload = {
-        hati: chosen,
+      const data = {
+        hats: chosen,
         pesan: note?.value.trim() || '',
-        waktu: new Date().toISOString()
+        at: new Date().toISOString(),
+        sent: false
       };
 
-      try {
-        if (RATING_URL) {
-          const res = await fetch(RATING_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('gagal');
-        }
-        try { localStorage.setItem(STORE, JSON.stringify({ hats: chosen, at: payload.waktu })); } catch (err) { /* mode privat */ }
+      keep(data);
+      sent = true;
+      form.hidden = true;
+      if (done) done.hidden = false;
+      burst();
 
-        sent = true;
-        form.hidden = true;
-        done.hidden = false;
-        burst();
-      } catch (err) {
-        if (sendBtn) sendBtn.disabled = false;
-        valueLbl.textContent = 'Gagal mengirim — coba lagi';
-      }
+      // Dikirim di latar belakang; kalau gagal, otomatis dicoba lagi saat dia buka halaman ini.
+      deliver(data).then((ok) => { if (ok) keep({ ...data, sent: true }); });
     });
 
     /* Hati naik saat terkirim. */
