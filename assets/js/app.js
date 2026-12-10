@@ -419,25 +419,18 @@
           body: `Hati: ${data.hats}/5\nPesan: ${data.pesan || '(tanpa pesan)'}\nWaktu: ${when}`
         });
         if (!res.ok) return false;
-        const j = await res.json().catch(() => ({}));
-        return Boolean(j.id);
+        return true;
       } catch (err) {
         return false;
       }
     };
 
-    // Reaksi lama dari perangkat ini: tampilkan, dan kirim ulang kalau dulu belum sampai.
+    // Reaksi lama: hanya dikirim ulang kalau dulu belum sampai. Tampilan tidak
+    // dikunci — tiap kali halaman dibuka, dia bisa memilih hati lagi dari awal.
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (err) { /* rusak, abaikan */ }
-    if (saved && saved.hats) {
-      chosen = saved.hats;
-      sent = true;
-      paint(chosen);
-      if (form) form.hidden = true;
-      if (done) done.hidden = false;
-      if (!saved.sent && RATING_URL) {
-        deliver(saved).then((ok) => { if (ok) keep({ ...saved, sent: true }); });
-      }
+    if (saved && saved.hats && !saved.sent && RATING_URL) {
+      deliver(saved).then((ok) => { if (ok) keep({ ...saved, sent: true }); });
     }
 
     hearts.forEach((h, i) => {
