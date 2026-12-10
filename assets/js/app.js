@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  // Isi URL endpoint (Formspree/FormSubmit) kalau reaksinya mau dikirim ke kamu.
-  // Kosong = reaksi hanya disimpan di perangkat dia.
-  const RATING_URL = '';
+  // Kemana reaksi dikirim. Halaman ini statis, jadi lewat ntfy.sh (tanpa akun).
+  // Ganti isi URL ini kalau mau pindah ke email/Formspree.
+  const RATING_URL = 'https://ntfy.sh/apeace-fm9br8nzh1';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isPhone = matchMedia('(max-width: 620px)').matches;
@@ -407,15 +407,20 @@
     const deliver = async (data) => {
       if (!RATING_URL) return false;
       try {
+        const when = new Date(data.at || Date.now())
+          .toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
         const res = await fetch(RATING_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ hati: data.hats, pesan: data.pesan || '', waktu: data.at })
+          headers: {
+            'Content-Type': 'text/plain',
+            Title: 'Reaksi dari halaman Naila',
+            Tags: 'heart'
+          },
+          body: `Hati: ${data.hats}/5\nPesan: ${data.pesan || '(tanpa pesan)'}\nWaktu: ${when}`
         });
         if (!res.ok) return false;
         const j = await res.json().catch(() => ({}));
-        // FormSubmit: {success:"true"} — baru benar-benar masuk setelah email konfirmasi diklik.
-        return j.success === true || j.success === 'true' || j.submitted === true;
+        return Boolean(j.id);
       } catch (err) {
         return false;
       }
